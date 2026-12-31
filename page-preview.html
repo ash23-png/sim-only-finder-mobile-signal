@@ -104,9 +104,9 @@ $$('.place').forEach(box=>{
  const h=sec.querySelector('h2,h3'),key=['England','Scotland','Wales','Northern Ireland','London','Cities'].find(k=>h.textContent.startsWith(k));
  if(h.tagName==='H3'){mapCard.classList.add('mp');const story=E('div','story'),words=E('div');words.append(...[...mapCard.children].filter(x=>x!==fig));
   if(SPOTS[key]){const im=E('img','spot');im.src=SPOTS[key];im.alt='';story.classList.add('has');story.append(im)}story.append(words);h.after(story)}else mapCard.classList.add('mp');
- rank.classList.add('rk');const cols=rank.parentNode,swap=E('div','swap');cols.classList.add('tabbed');cols.dataset.show='rank';
+ rank.classList.add('rk');const cols=rank.parentNode,swap=E('div','swap');cols.classList.add('tabbed');cols.dataset.show='map';
  const show=m=>{cols.dataset.show=m;swap.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))};
- [['rank','Ranking'],['map','Map']].forEach(([m,t])=>{const b=E('button','',t);b.type='button';b.dataset.m=m;b.onclick=()=>show(m);swap.append(b)});cols.before(swap);show('rank');
+ [['map','Map'],['rank','Ranking']].forEach(([m,t])=>{const b=E('button','',t);b.type='button';b.dataset.m=m;b.onclick=()=>show(m);swap.append(b)});cols.before(swap);show('map');
  box.shown=()=>{if(matchMedia('(max-width:759px)').matches&&box.querySelector('tr.sel'))show('map')};
  {const L=key==='London';
    svg.querySelectorAll('use,circle').forEach(e=>{const d=by.get(nameOf(e));if(d)e.setAttribute('fill',(L?lcol:colour)((d[2]+d[3])/2));if(L)e.style.strokeWidth='.08px'});

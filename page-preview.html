@@ -70,8 +70,6 @@ for(let i=0;i<nodes.length;i++){const n=nodes[i];
  if(n.tagName==='H2'){start();if(n.textContent.startsWith('Best and worst')){const l=E('div','card',uk),r=E('div','card');cur.append(n,E('div','cols',l,r));let j=i+1;while(nodes[j]&&!/^(H2|H3)$/.test(nodes[j].tagName)){r.append(nodes[j]);j++}i=j-1;continue}
   if(n.textContent.startsWith('Common'))cur.classList.add('faq')}
  cur.append(n)}
-const menu=E('div','wrap brand menu',E('span','','SIM Only Finder'),E('nav','','Home · SIM Only Deals · Travel eSIMs · Networks · Guides · News'));
-const foot=E('div','wrap foot','Copyright © SIM Only Finder');
 b.prepend(...out);
 const list=[...document.getElementById('sof-study').querySelectorAll('ul')][0];list.className='finds';
 const on=[...document.getElementById('sof-study').querySelectorAll('p')].find(p=>p.textContent.startsWith('On this page'));
